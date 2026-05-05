@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LearnSmart Hub — Online Courses & Study Notes for Tech Skills</title>
+  <meta name="description" content="Master Python, C, C++, Java, and Web Development with expert-crafted courses and comprehensive study notes at LearnSmart Hub." />
+  <meta name="keywords" content="online courses, programming, Python, C, C++, Java, web development, study notes, e-learning, tech education" />
+  <meta name="author" content="LearnSmart Hub" />
+  <meta property="og:title" content="LearnSmart Hub — Learn Tech Skills, Build Your Future" />
+  <meta property="og:description" content="Affordable, high-quality tech courses and notes. Master programming and web development today." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7FH63PC8RK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-7FH63PC8RK');
+</script>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar" id="navbar">
+  <div class="container nav-container">
+    <a href="#" class="logo" onclick="showPage('home')">🎓 LearnSmart Hub</a>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#" class="nav-link active" onclick="showPage('home')">Home</a></li>
+      <li><a href="#" class="nav-link" onclick="showPage('courses')">Courses</a></li>
+      <li><a href="#" class="nav-link" onclick="showPage('notes')">Notes</a></li>
+      <li><a href="#" class="nav-link" onclick="showPage('about')">About</a></li>
+      <li><a href="#" class="nav-link" onclick="showPage('contact')">Contact</a></li>
+      <li><a href="#" class="nav-link" onclick="showPage('login')">Login</a></li>
+      <li><a href="#" class="nav-link cart-link" onclick="showPage('cart')">🛒 Cart <span class="cart-badge" id="cartBadge">0</span></a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ===== HOME PAGE ===== -->
+<section id="page-home" class="page active">
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-content">
+      <span class="hero-badge">⭐ #1 Platform for Tech Education</span>
+      <h1>Learn Tech Skills.<br><span class="gradient-text">Build Your Future.</span></h1>
+      <p>Master Python, C, C++, Java, and Web Development with expert-crafted courses and comprehensive study notes.</p>
+      <div class="hero-buttons">
+        <button class="btn btn-hero" onclick="showPage('courses')">Explore Courses →</button>
+        <button class="btn btn-outline-light" onclick="showPage('notes')">Browse Notes</button>
+      </div>
+    </div>
+    <div class="hero-blob hero-blob-1"></div>
+    <div class="hero-blob hero-blob-2"></div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-bar">
+    <div class="container stats-grid">
+      <div class="stat"><span class="stat-value">12,000+</span><span class="stat-label">Students</span></div>
+      <div class="stat"><span class="stat-value">50+</span><span class="stat-label">Courses</span></div>
+      <div class="stat"><span class="stat-value">25+</span><span class="stat-label">Instructors</span></div>
+      <div class="stat"><span class="stat-value">4.9★</span><span class="stat-label">Rating</span></div>
+    </div>
+  </div>
+
+  <!-- Categories -->
+  <div class="section">
+    <div class="container">
+      <h2 class="section-title">Browse Categories</h2>
+      <p class="section-subtitle">Find the perfect learning path for your goals</p>
+      <div class="grid-3">
+        <div class="category-card"><div class="cat-icon">💻</div><h3>Programming</h3><p>Master popular programming languages</p></div>
+        <div class="category-card"><div class="cat-icon">🌐</div><h3>Web Development</h3><p>Build modern websites and web apps</p></div>
+        <div class="category-card"><div class="cat-icon">📊</div><h3>Data Science</h3><p>Coming soon — AI, ML & analytics</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Featured Courses -->
+  <div class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div><h2 class="section-title left">Featured Courses</h2><p class="section-subtitle left">Top-rated courses by our students</p></div>
+        <button class="btn btn-outline" onclick="showPage('courses')">View All →</button>
+      </div>
+      <div class="grid-3" id="featuredCourses"></div>
+    </div>
+  </div>
+
+  <!-- Featured Notes -->
+  <div class="section">
+    <div class="container">
+      <div class="section-header">
+        <div><h2 class="section-title left">Study Notes</h2><p class="section-subtitle left">Quick reference materials for your studies</p></div>
+        <button class="btn btn-outline" onclick="showPage('notes')">View All →</button>
+      </div>
+      <div class="grid-3" id="featuredNotes"></div>
+    </div>
+  </div>
+
+  <!-- Why Us -->
+  <div class="section section-alt">
+    <div class="container">
+      <h2 class="section-title">Why LearnSmart Hub?</h2>
+      <div class="grid-3">
+        <div class="feature-card"><div class="feature-icon">📖</div><h3>Expert Content</h3><p>Curated by industry professionals with real-world experience.</p></div>
+        <div class="feature-card"><div class="feature-icon">💻</div><h3>Hands-on Projects</h3><p>Practice with real coding projects and build your portfolio.</p></div>
+        <div class="feature-card"><div class="feature-icon">🚀</div><h3>Career Ready</h3><p>Skills that employers actually look for in the tech industry.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Newsletter -->
+  <div class="newsletter">
+    <div class="container newsletter-content">
+      <h2>Stay Updated</h2>
+      <p>Get the latest courses and offers delivered to your inbox.</p>
+      <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+        <input type="email" id="newsletterEmail" placeholder="you@example.com" required />
+        <button type="submit" class="btn btn-accent">Subscribe</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COURSES PAGE ===== -->
+<section id="page-courses" class="page">
+  <div class="container page-inner">
+    <h1 class="page-title">Our Courses</h1>
+    <p class="page-subtitle">Comprehensive courses to level up your tech skills</p>
+    <div class="search-wrapper">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="courseSearch" class="search-input" placeholder="Search courses..." oninput="filterCourses()" />
+    </div>
+    <div class="grid-3" id="coursesList"></div>
+    <p class="empty-msg" id="coursesEmpty" style="display:none;">No courses found. Try a different search.</p>
+  </div>
+</section>
+
+<!-- ===== NOTES PAGE ===== -->
+<section id="page-notes" class="page">
+  <div class="container page-inner">
+    <h1 class="page-title">Study Notes</h1>
+    <p class="page-subtitle">Comprehensive notes for quick reference and exam prep</p>
+    <div class="search-wrapper">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="notesSearch" class="search-input" placeholder="Search notes..." oninput="filterNotes()" />
+    </div>
+    <div class="grid-3" id="notesList"></div>
+    <p class="empty-msg" id="notesEmpty" style="display:none;">No notes found. Try a different search.</p>
+  </div>
+</section>
+
+<!-- ===== ABOUT PAGE ===== -->
+<section id="page-about" class="page">
+  <div class="container page-inner">
+    <h1 class="page-title">About LearnSmart Hub</h1>
+    <p class="page-subtitle">We're a team of passionate educators and developers building the best platform for learning technology skills.</p>
+
+    <h2 class="section-title">Business Model Canvas</h2>
+    <div class="grid-3" id="bmcGrid"></div>
+
+    <h2 class="section-title" style="margin-top:3rem;">🛡️ Security Log Analysis</h2>
+    <p class="section-subtitle">Real-time security monitoring (demo)</p>
+    <div id="securityLogs" class="security-logs"></div>
+  </div>
+</section>
+
+<!-- ===== CONTACT PAGE ===== -->
+<section id="page-contact" class="page">
+  <div class="container page-inner">
+    <h1 class="page-title">Contact Us</h1>
+    <p class="page-subtitle">Have questions? We'd love to hear from you.</p>
+    <form class="form-card" onsubmit="handleContact(event)">
+      <div class="form-group"><label>Name</label><input type="text" id="contactName" placeholder="Your name" required /></div>
+      <div class="form-group"><label>Email</label><input type="email" id="contactEmail" placeholder="you@example.com" required /></div>
+      <div class="form-group"><label>Message</label><textarea id="contactMsg" placeholder="Your message..." rows="5" required></textarea></div>
+      <button type="submit" class="btn btn-hero full-width">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<!-- ===== LOGIN PAGE ===== -->
+<section id="page-login" class="page">
+  <div class="container page-inner">
+    <div class="form-card" id="loginCard">
+      <h1 class="page-title" id="loginTitle">Welcome Back</h1>
+      <p class="page-subtitle" id="loginSubtitle">Log in to access your courses</p>
+      <form onsubmit="handleAuth(event)">
+        <div id="signupFields" style="display:none;">
+          <div class="form-row">
+            <div class="form-group"><label>First Name</label><input type="text" id="firstName" placeholder="John" /></div>
+            <div class="form-group"><label>Last Name</label><input type="text" id="lastName" placeholder="Doe" /></div>
+          </div>
+        </div>
+        <div class="form-group"><label>Email</label><input type="email" id="authEmail" placeholder="john@example.com" required /></div>
+        <div class="form-group"><label>Password</label><input type="password" id="authPassword" placeholder="••••••••" required /></div>
+        <div id="captchaGroup" class="form-group" style="display:none;">
+          <label id="captchaLabel">CAPTCHA: What is 0 + 0?</label>
+          <input type="number" id="captchaAnswer" placeholder="Your answer" />
+        </div>
+        <button type="submit" class="btn btn-hero full-width" id="authBtn">Log In</button>
+        <p class="toggle-auth">
+          <span id="authToggleText">Don't have an account?</span>
+          <a href="#" onclick="toggleAuth(event)" id="authToggleLink">Sign Up</a>
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CART PAGE ===== -->
+<section id="page-cart" class="page">
+  <div class="container page-inner">
+    <h1 class="page-title">Shopping Cart</h1>
+    <div id="cartEmpty" class="empty-cart">
+      <div class="empty-icon">🛍️</div>
+      <h2>Your Cart is Empty</h2>
+      <p>Browse our courses and notes to get started.</p>
+      <button class="btn btn-hero" onclick="showPage('courses')">Browse Courses</button>
+    </div>
+    <div id="cartContent" class="cart-layout" style="display:none;">
+      <div id="cartItems" class="cart-items"></div>
+      <div class="cart-summary">
+        <h3>Order Summary</h3>
+        <div class="summary-row"><span id="itemCount">Items (0)</span><span id="summaryTotal">$0.00</span></div>
+        <div class="summary-total"><span>Total</span><span class="total-price" id="cartTotalPrice">$0.00</span></div>
+        <button class="btn btn-hero full-width" onclick="showPage('checkout')">Proceed to Checkout</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CHECKOUT PAGE ===== -->
+<section id="page-checkout" class="page">
+  <div class="container page-inner">
+    <div class="checkout-wrap">
+      <h1 class="page-title">Checkout</h1>
+      <p class="page-subtitle">Complete your purchase</p>
+      <div class="form-card">
+        <h3>Your Details</h3>
+        <div class="form-group"><label>Full Name</label><input type="text" id="checkoutName" placeholder="John Doe" /></div>
+        <div class="form-group"><label>Email</label><input type="email" id="checkoutEmail" placeholder="john@example.com" /></div>
+      </div>
+      <div class="form-card total-card">
+        <div class="checkout-total"><span>Total</span><span class="total-price" id="checkoutTotal">$0.00</span></div>
+      </div>
+      <div class="payment-buttons">
+        <button class="btn btn-hero full-width" onclick="handlePayment('Stripe')">💳 Pay with Stripe</button>
+        <button class="btn btn-accent full-width" onclick="handlePayment('PayPal')">💲 Pay with PayPal</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <h3>🎓 LearnSmart Hub</h3>
+      <p>Your one-stop platform for tech education. Master programming and build your future.</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul><li><a href="#" onclick="showPage('home')">Home</a></li><li><a href="#" onclick="showPage('courses')">Courses</a></li><li><a href="#" onclick="showPage('notes')">Notes</a></li><li><a href="#" onclick="showPage('about')">About</a></li></ul>
+    </div>
+    <div>
+      <h4>Support</h4>
+      <ul><li><a href="#" onclick="showPage('contact')">Contact Us</a></li><li><a href="#">FAQ</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li></ul>
+    </div>
+    <div>
+      <h4>Connect</h4>
+      <ul><li><a href="#">Twitter</a></li><li><a href="#">LinkedIn</a></li><li><a href="#">YouTube</a></li><li><a href="#">GitHub</a></li></ul>
+    </div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 LearnSmart Hub. All rights reserved.</p></div>
+</footer>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
